@@ -56,9 +56,10 @@
 
   # ===== USERS =====
   # Define your main user account
-  users.users.joao = {  # Change 'joao' to your username
+  # IMPORTANT: Change 'joao' below to your actual username!
+  users.users.joao = {  # TODO: Replace 'joao' with your username
     isNormalUser = true;
-    description = "João";
+    description = "João";  # Your full name
     extraGroups = [ "networkmanager" "wheel" ];  # wheel allows sudo
     packages = with pkgs; [];  # User-specific packages go here
   };
