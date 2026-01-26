@@ -13,20 +13,21 @@
   
   # ===== LOCALE & TIME =====
   # Set your time zone
-  time.timeZone = "Europe/Lisbon";  # Change this to your timezone
-  
-  # Internationalisation properties
+  time.timeZone = "Europe/Lisbon";
+
+  # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
+
   i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
+    LC_ADDRESS = "pt_PT.UTF-8";
+    LC_IDENTIFICATION = "pt_PT.UTF-8";
+    LC_MEASUREMENT = "pt_PT.UTF-8";
+    LC_MONETARY = "pt_PT.UTF-8";
+    LC_NAME = "pt_PT.UTF-8";
+    LC_NUMERIC = "pt_PT.UTF-8";
+    LC_PAPER = "pt_PT.UTF-8";
+    LC_TELEPHONE = "pt_PT.UTF-8";
+    LC_TIME = "pt_PT.UTF-8";
   };
 
   # ===== DESKTOP ENVIRONMENT =====
@@ -39,9 +40,12 @@
   
   # Configure keymap in X11
   services.xserver.xkb = {
-    layout = "us";
+    layout = "pt";
     variant = "";
   };
+  
+  # Configure console keymap
+  console.keyMap = "pt-latin1";
 
   # ===== AUDIO =====
   # Enable sound with pipewire
@@ -54,23 +58,35 @@
     pulse.enable = true;
   };
 
-  # ===== USERS =====
-  # Define your main user account
-  # IMPORTANT: Change 'joao' below to your actual username!
-  users.users.joao = {  # TODO: Replace 'joao' with your username
-    isNormalUser = true;
-    description = "João";  # Your full name
-    extraGroups = [ "networkmanager" "wheel" ];  # wheel allows sudo
-    packages = with pkgs; [];  # User-specific packages go here
-  };
-
   # ===== SYSTEM PACKAGES =====
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  
   # System-wide packages available to all users
   environment.systemPackages = with pkgs; [
-    # Essential tools
+    # Tools
     vim
     wget
+    vscode
     git
+    docker
+    jdk21
+    nodejs
+    maven
+    postgresql
+    mariadb
+    dbeaver-bin
+    mattermost-desktop
+    gnumake
+    gcc
+    vesktop
+    (discord.override {
+      withVencord = true;
+    })
+    libreoffice-qt
+    hunspell
+    hunspellDicts.pt_PT
+    hunspellDicts.en_US
     curl
     htop
     
